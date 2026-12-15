@@ -1,0 +1,72 @@
+[
+  {
+    "franchise_id": "FR001",
+    "name": "Chennai Super Kings",
+    "short_name": "CSK",
+    "purse_budget": 280500000,
+    "primary_color": "#f9cd05"
+  },
+  {
+    "franchise_id": "FR002",
+    "name": "Mumbai Indians",
+    "short_name": "MI",
+    "purse_budget": 302500000,
+    "primary_color": "#006cb7"
+  },
+  {
+    "franchise_id": "FR003",
+    "name": "Royal Challengers Bengaluru",
+    "short_name": "RCB",
+    "purse_budget": 141500000,
+    "primary_color": "#d71920"
+  },
+  {
+    "franchise_id": "FR004",
+    "name": "Kolkata Knight Riders",
+    "short_name": "KKR",
+    "purse_budget": 416500000,
+    "primary_color": "#3a225d"
+  },
+  {
+    "franchise_id": "FR005",
+    "name": "Rajasthan Royals",
+    "short_name": "RR",
+    "purse_budget": 270500000,
+    "primary_color": "#ea1a85"
+  },
+  {
+    "franchise_id": "FR006",
+    "name": "Sunrisers Hyderabad",
+    "short_name": "SRH",
+    "purse_budget": 401500000,
+    "primary_color": "#f26522"
+  },
+  {
+    "franchise_id": "FR007",
+    "name": "Delhi Capitals",
+    "short_name": "DC",
+    "purse_budget": 395000000,
+    "primary_color": "#17479e"
+  },
+  {
+    "franchise_id": "FR008",
+    "name": "Punjab Kings",
+    "short_name": "PBKS",
+    "purse_budget": 186000000,
+    "primary_color": "#ed1b24"
+  },
+  {
+    "franchise_id": "FR009",
+    "name": "Gujarat Titans",
+    "short_name": "GT",
+    "purse_budget": 87500000,
+    "primary_color": "#1b2133"
+  },
+  {
+    "franchise_id": "FR010",
+    "name": "Lucknow Super Giants",
+    "short_name": "LSG",
+    "purse_budget": 474500000,
+    "primary_color": "#00a7e1"
+  }
+]

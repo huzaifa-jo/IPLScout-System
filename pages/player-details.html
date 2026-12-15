@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Detailed IPL player profile and available performance data.">
+    <title>Player Profile | IPLScout</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/players.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Primary navigation">
+        <a class="brand" href="../index.html" aria-label="IPLScout home">
+          <span class="brand-mark" aria-hidden="true">IS</span>
+          <span>IPLScout</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false" data-menu-toggle>Menu</button>
+        <ul class="nav-links" id="primary-navigation" data-navigation>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="players.html" aria-current="page">Player Market</a></li>
+          <li><a href="franchises.html">Franchises</a></li>
+          <li><a href="auction.html">Auction</a></li>
+          <li><a href="scouting.html">Scouting</a></li>
+          <li><a href="analytics.html">Analytics</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="profile-main">
+      <div class="container">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Player profile</p>
+            <h1>Player information</h1>
+            <p><a href="players.html">&larr; Return to player market</a></p>
+          </div>
+          <span class="data-status" role="status" data-profile-status>Loading player profile...</span>
+        </div>
+        <div data-player-profile>
+          <div class="empty-state">Loading player profile...</div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>IPLScout &mdash; CSE311 database project prototype</span>
+        <span class="footer-note">Official IPL auction roster &middot; <span data-current-year></span></span>
+      </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+    <script src="../data/data.js?v=1797329145483"></script>
+    <script src="../js/data-loader.js"></script>
+    <script src="../js/player-details.js"></script>
+  </body>
+</html>

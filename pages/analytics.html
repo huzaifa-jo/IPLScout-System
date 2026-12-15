@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | IPLScout</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/scouting-analytics.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Primary navigation">
+        <a class="brand" href="../index.html"><span class="brand-mark">IS</span><span>IPLScout</span></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false" data-menu-toggle>Menu</button>
+        <ul class="nav-links" id="primary-navigation" data-navigation>
+          <li><a href="dashboard.html">Dashboard</a></li><li><a href="players.html">Player Market</a></li><li><a href="franchises.html">Franchises</a></li><li><a href="auction.html">Auction</a></li><li><a href="scouting.html">Scouting</a></li><li><a href="analytics.html" aria-current="page">Analytics</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="analytics-main">
+      <div class="container">
+        <header class="page-heading">
+          <div><p class="eyebrow">Decision intelligence</p><h1>Recruitment analytics</h1><p>Review roster composition, auction value, performance leaders and franchise spending before finalising recruitment decisions.</p></div>
+          <span class="data-status" role="status" data-analytics-status>Loading analytics...</span>
+        </header>
+
+        <p class="coverage-note">Roster and auction analytics use all 294 records. Performance rankings use the complete IPL 2008-2024 ball-by-ball aggregate database; players without a historical IPL record are excluded from rankings.</p>
+
+        <section class="player-insight" data-player-insight hidden></section>
+
+        <section class="metric-grid" aria-label="Analytics metrics">
+          <article class="metric-card"><span>Player roster</span><strong data-roster-count>&mdash;</strong></article>
+          <article class="metric-card"><span>Performance records</span><strong data-performance-count>&mdash;</strong></article>
+          <article class="metric-card"><span>Average base price</span><strong data-average-price>&mdash;</strong></article>
+          <article class="metric-card"><span>Average runs</span><strong data-average-runs>&mdash;</strong></article>
+        </section>
+
+        <section class="analytics-grid">
+          <article class="chart-panel"><h2>Role distribution</h2><div class="chart-layout" data-role-chart></div></article>
+          <article class="chart-panel"><h2>Nationality distribution</h2><div class="chart-layout" data-nationality-chart></div></article>
+          <article class="chart-panel"><h2>Base-price bands</h2><ol class="chart-list" data-price-chart></ol></article>
+          <article class="chart-panel"><h2>Completed spending by franchise</h2><ol class="chart-list" data-spending-chart></ol></article>
+          <article class="chart-panel"><h2>Top run scorers</h2><ol class="ranking-list" data-top-runs></ol></article>
+          <article class="chart-panel"><h2>Leading wicket takers</h2><ol class="ranking-list" data-top-wickets></ol></article>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-inner"><span>IPLScout &mdash; CSE311 database project prototype</span><span class="footer-note">Manager analytics &middot; <span data-current-year></span></span></div></footer>
+    <script src="../js/app.js"></script>        <script src="../data/data.js?v=1797329145483"></script><script src="../js/data-loader.js"></script><script src="../js/analytics-functions.js"></script>
+  </body>
+</html>

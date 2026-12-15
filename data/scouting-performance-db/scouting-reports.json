@@ -1,0 +1,44 @@
+[
+  {
+    "report_id": "RP001",
+    "player_id": "PL001",
+    "franchise_id": "FR005",
+    "rating": 9.7,
+    "notes": "Elite run production and exceptional ceiling for a young top-order batter."
+  },
+  {
+    "report_id": "RP002",
+    "player_id": "PL002",
+    "franchise_id": "FR009",
+    "rating": 9.4,
+    "notes": "High-impact pace option with proven powerplay and death-over value."
+  },
+  {
+    "report_id": "RP003",
+    "player_id": "PL006",
+    "franchise_id": "FR009",
+    "rating": 9.5,
+    "notes": "World-class spin control and strong matchup value in the middle overs."
+  },
+  {
+    "report_id": "RP004",
+    "player_id": "PL007",
+    "franchise_id": "FR002",
+    "rating": 8.8,
+    "notes": "Flexible all-rounder who adds batting depth and seam-bowling balance."
+  },
+  {
+    "report_id": "RP005",
+    "player_id": "PL008",
+    "franchise_id": "FR010",
+    "rating": 9.1,
+    "notes": "Explosive middle-order batter with strong wicketkeeping coverage."
+  },
+  {
+    "report_id": "RP006",
+    "player_id": "PL010",
+    "franchise_id": "FR009",
+    "rating": 9.2,
+    "notes": "Reliable top-order anchor with an improving tempo against spin."
+  }
+]

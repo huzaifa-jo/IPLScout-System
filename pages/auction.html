@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simulate IPL franchise bids and completed purchases.">
+    <title>Auction Room | IPLScout</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/franchise-auction.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Primary navigation">
+        <a class="brand" href="../index.html" aria-label="IPLScout home"><span class="brand-mark" aria-hidden="true">IS</span><span>IPLScout</span></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false" data-menu-toggle>Menu</button>
+        <ul class="nav-links" id="primary-navigation" data-navigation>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="players.html">Player Market</a></li>
+          <li><a href="franchises.html">Franchises</a></li>
+          <li><a href="auction.html" aria-current="page">Auction</a></li>
+          <li><a href="scouting.html">Scouting</a></li>
+          <li><a href="analytics.html">Analytics</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="auction-main">
+      <div class="container">
+        <header class="page-heading">
+          <div>
+            <p class="eyebrow">Simulated auction room</p>
+            <h1>Franchise auction</h1>
+            <p>Submit bids against official player base prices and complete purchases without exceeding a franchise's remaining purse.</p>
+          </div>
+          <div class="auction-heading-actions">
+            <span class="data-status" role="status" data-auction-status>Loading auction room...</span>
+            <button class="reset-button" type="button" data-reset-auction>Reset auction</button>
+          </div>
+        </header>
+
+        <div class="auction-grid">
+          <section class="auction-panel" aria-labelledby="bid-title">
+            <h2 id="bid-title">Submit a bid</h2>
+            <form class="auction-form" data-auction-form>
+              <div class="auction-field">
+                <label for="auction-franchise">Franchise</label>
+                <select id="auction-franchise" data-franchise-select required></select>
+              </div>
+              <div class="auction-field">
+                <label for="auction-player">Available player</label>
+                <select id="auction-player" data-player-select required></select>
+              </div>
+              <div class="auction-summary">
+                <div><span>Base price</span><strong data-base-price>Select a player</strong></div>
+                <div><span>Highest bid</span><strong data-highest-bid>No bid</strong></div>
+                <div><span>Remaining purse</span><strong data-remaining-purse>Select a franchise</strong></div>
+              </div>
+              <div class="auction-field">
+                <label for="bid-amount">Bid amount (INR)</label>
+                <input id="bid-amount" type="number" min="0" step="100000" data-bid-amount required>
+              </div>
+              <button type="submit">Record bid</button>
+            </form>
+          </section>
+
+          <section class="auction-panel" aria-labelledby="complete-title">
+            <h2 id="complete-title">Complete a purchase</h2>
+            <p class="profile-empty">Only the current highest bid for a player can be completed.</p>
+            <ul class="complete-list" data-complete-list></ul>
+          </section>
+
+          <section class="auction-panel auction-history" aria-labelledby="history-title">
+            <h2 id="history-title">Auction history</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Player</th><th>Franchise</th><th>Bid amount</th><th>Status</th></tr></thead>
+                <tbody data-auction-history></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>IPLScout &mdash; CSE311 database project prototype</span>
+        <span class="footer-note">Local auction simulation &middot; <span data-current-year></span></span>
+      </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+    <script src="../data/data.js?v=1797329145483"></script>
+    <script src="../js/data-loader.js"></script>
+    <script src="../js/auction-functions.js"></script>
+  </body>
+</html>

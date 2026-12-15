@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Comparison | IPLScout</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/scouting-analytics.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Primary navigation">
+        <a class="brand" href="../index.html"><span class="brand-mark">IS</span><span>IPLScout</span></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false" data-menu-toggle>Menu</button>
+        <ul class="nav-links" id="primary-navigation" data-navigation>
+          <li><a href="dashboard.html">Dashboard</a></li><li><a href="players.html">Player Market</a></li><li><a href="franchises.html">Franchises</a></li><li><a href="auction.html">Auction</a></li><li><a href="scouting.html" aria-current="page">Scouting</a></li><li><a href="analytics.html">Analytics</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="comparison-main">
+      <div class="container">
+        <header class="page-heading">
+          <div><p class="eyebrow">Recruitment decision tool</p><h1>Player comparison</h1><p>Select up to four players to compare auction value, role, availability and available performance records.</p></div>
+          <span class="data-status" role="status" data-comparison-status>Loading comparison data...</span>
+        </header>
+        <div class="comparison-layout">
+          <section class="comparison-panel">
+            <h2>Select players</h2>
+            <select class="comparison-selector" multiple size="12" data-comparison-selector aria-label="Players to compare"></select>
+            <p class="comparison-help">Hold Ctrl (Windows) to select multiple players. Performance fields are marked N/A when no record exists.</p>
+          </section>
+          <section class="comparison-panel">
+            <h2>Comparison table</h2>
+            <div class="table-wrap"><table class="comparison-table" data-comparison-table></table></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-inner"><span>IPLScout &mdash; CSE311 database project prototype</span><span class="footer-note">Manager comparison tool &middot; <span data-current-year></span></span></div></footer>
+    <script src="../js/app.js"></script>        <script src="../data/data.js?v=1797329145483"></script><script src="../js/data-loader.js"></script><script src="../js/comparison-functions.js"></script>
+  </body>
+</html>

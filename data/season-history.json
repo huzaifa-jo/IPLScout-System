@@ -1,0 +1,211 @@
+[
+  {
+    "season": 2008,
+    "champion": "Rajasthan Royals",
+    "runner_up": "Chennai Super Kings",
+    "orange_cap": "Shaun Marsh",
+    "orange_cap_runs": 616,
+    "purple_cap": "Sohail Tanvir",
+    "purple_cap_wickets": 22,
+    "matches": 59,
+    "source": "https://en.wikipedia.org/wiki/2008_Indian_Premier_League"
+  },
+  {
+    "season": 2009,
+    "champion": "Deccan Chargers",
+    "runner_up": "Royal Challengers Bengaluru",
+    "orange_cap": "Matthew Hayden",
+    "orange_cap_runs": 572,
+    "purple_cap": "RP Singh",
+    "purple_cap_wickets": 23,
+    "matches": 59,
+    "source": "https://en.wikipedia.org/wiki/2009_Indian_Premier_League"
+  },
+  {
+    "season": 2010,
+    "champion": "Chennai Super Kings",
+    "runner_up": "Mumbai Indians",
+    "orange_cap": "Sachin Tendulkar",
+    "orange_cap_runs": 618,
+    "purple_cap": "Pragyan Ojha",
+    "purple_cap_wickets": 21,
+    "matches": 60,
+    "source": "https://en.wikipedia.org/wiki/2010_Indian_Premier_League"
+  },
+  {
+    "season": 2011,
+    "champion": "Chennai Super Kings",
+    "runner_up": "Royal Challengers Bengaluru",
+    "orange_cap": "Chris Gayle",
+    "orange_cap_runs": 608,
+    "purple_cap": "Lasith Malinga",
+    "purple_cap_wickets": 28,
+    "matches": 74,
+    "source": "https://en.wikipedia.org/wiki/2011_Indian_Premier_League"
+  },
+  {
+    "season": 2012,
+    "champion": "Kolkata Knight Riders",
+    "runner_up": "Chennai Super Kings",
+    "orange_cap": "Chris Gayle",
+    "orange_cap_runs": 733,
+    "purple_cap": "Morne Morkel",
+    "purple_cap_wickets": 25,
+    "matches": 76,
+    "source": "https://en.wikipedia.org/wiki/2012_Indian_Premier_League"
+  },
+  {
+    "season": 2013,
+    "champion": "Mumbai Indians",
+    "runner_up": "Chennai Super Kings",
+    "orange_cap": "Michael Hussey",
+    "orange_cap_runs": 733,
+    "purple_cap": "Dwayne Bravo",
+    "purple_cap_wickets": 32,
+    "matches": 76,
+    "source": "https://en.wikipedia.org/wiki/2013_Indian_Premier_League"
+  },
+  {
+    "season": 2014,
+    "champion": "Kolkata Knight Riders",
+    "runner_up": "Punjab Kings",
+    "orange_cap": "Robin Uthappa",
+    "orange_cap_runs": 660,
+    "purple_cap": "Mohit Sharma",
+    "purple_cap_wickets": 23,
+    "matches": 60,
+    "source": "https://en.wikipedia.org/wiki/2014_Indian_Premier_League"
+  },
+  {
+    "season": 2015,
+    "champion": "Mumbai Indians",
+    "runner_up": "Chennai Super Kings",
+    "orange_cap": "David Warner",
+    "orange_cap_runs": 562,
+    "purple_cap": "Dwayne Bravo",
+    "purple_cap_wickets": 26,
+    "matches": 60,
+    "source": "https://en.wikipedia.org/wiki/2015_Indian_Premier_League"
+  },
+  {
+    "season": 2016,
+    "champion": "Sunrisers Hyderabad",
+    "runner_up": "Royal Challengers Bengaluru",
+    "orange_cap": "Virat Kohli",
+    "orange_cap_runs": 973,
+    "purple_cap": "Bhuvneshwar Kumar",
+    "purple_cap_wickets": 23,
+    "matches": 60,
+    "source": "https://en.wikipedia.org/wiki/2016_Indian_Premier_League"
+  },
+  {
+    "season": 2017,
+    "champion": "Mumbai Indians",
+    "runner_up": "Rising Pune Supergiant",
+    "orange_cap": "David Warner",
+    "orange_cap_runs": 641,
+    "purple_cap": "Bhuvneshwar Kumar",
+    "purple_cap_wickets": 26,
+    "matches": 59,
+    "source": "https://en.wikipedia.org/wiki/2017_Indian_Premier_League"
+  },
+  {
+    "season": 2018,
+    "champion": "Chennai Super Kings",
+    "runner_up": "Sunrisers Hyderabad",
+    "orange_cap": "Kane Williamson",
+    "orange_cap_runs": 735,
+    "purple_cap": "Andrew Tye",
+    "purple_cap_wickets": 24,
+    "matches": 60,
+    "source": "https://en.wikipedia.org/wiki/2018_Indian_Premier_League"
+  },
+  {
+    "season": 2019,
+    "champion": "Mumbai Indians",
+    "runner_up": "Chennai Super Kings",
+    "orange_cap": "David Warner",
+    "orange_cap_runs": 692,
+    "purple_cap": "Imran Tahir",
+    "purple_cap_wickets": 26,
+    "matches": 60,
+    "source": "https://en.wikipedia.org/wiki/2019_Indian_Premier_League"
+  },
+  {
+    "season": 2020,
+    "champion": "Mumbai Indians",
+    "runner_up": "Delhi Capitals",
+    "orange_cap": "KL Rahul",
+    "orange_cap_runs": 670,
+    "purple_cap": "Trent Boult",
+    "purple_cap_wickets": 25,
+    "matches": 60,
+    "source": "https://en.wikipedia.org/wiki/2020_Indian_Premier_League"
+  },
+  {
+    "season": 2021,
+    "champion": "Chennai Super Kings",
+    "runner_up": "Kolkata Knight Riders",
+    "orange_cap": "Ruturaj Gaikwad",
+    "orange_cap_runs": 635,
+    "purple_cap": "Harshal Patel",
+    "purple_cap_wickets": 32,
+    "matches": 60,
+    "source": "https://en.wikipedia.org/wiki/2021_Indian_Premier_League"
+  },
+  {
+    "season": 2022,
+    "champion": "Gujarat Titans",
+    "runner_up": "Rajasthan Royals",
+    "orange_cap": "Jos Buttler",
+    "orange_cap_runs": 863,
+    "purple_cap": "Yuzvendra Chahal",
+    "purple_cap_wickets": 27,
+    "matches": 74,
+    "source": "https://en.wikipedia.org/wiki/2022_Indian_Premier_League"
+  },
+  {
+    "season": 2023,
+    "champion": "Chennai Super Kings",
+    "runner_up": "Gujarat Titans",
+    "orange_cap": "Shubman Gill",
+    "orange_cap_runs": 890,
+    "purple_cap": "Mohammed Shami",
+    "purple_cap_wickets": 28,
+    "matches": 74,
+    "source": "https://en.wikipedia.org/wiki/2023_Indian_Premier_League"
+  },
+  {
+    "season": 2024,
+    "champion": "Kolkata Knight Riders",
+    "runner_up": "Sunrisers Hyderabad",
+    "orange_cap": "Virat Kohli",
+    "orange_cap_runs": 741,
+    "purple_cap": "Harshal Patel",
+    "purple_cap_wickets": 24,
+    "matches": 74,
+    "source": "https://en.wikipedia.org/wiki/2024_Indian_Premier_League"
+  },
+  {
+    "season": 2025,
+    "champion": "Royal Challengers Bengaluru",
+    "runner_up": "Punjab Kings",
+    "orange_cap": "Sai Sudharsan",
+    "orange_cap_runs": 759,
+    "purple_cap": "Prasidh Krishna",
+    "purple_cap_wickets": 25,
+    "matches": 74,
+    "source": "https://en.wikipedia.org/wiki/2025_Indian_Premier_League"
+  },
+  {
+    "season": 2026,
+    "champion": "Royal Challengers Bengaluru",
+    "runner_up": "Gujarat Titans",
+    "orange_cap": "Vaibhav Sooryavanshi",
+    "orange_cap_runs": 776,
+    "purple_cap": "Kagiso Rabada",
+    "purple_cap_wickets": 29,
+    "matches": 74,
+    "source": "https://en.wikipedia.org/wiki/2026_Indian_Premier_League"
+  }
+]

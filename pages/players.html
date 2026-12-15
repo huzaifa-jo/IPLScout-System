@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search and filter the IPL player market.">
+    <title>Player Market | IPLScout</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/players.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Primary navigation">
+        <a class="brand" href="../index.html" aria-label="IPLScout home">
+          <span class="brand-mark" aria-hidden="true">IS</span>
+          <span>IPLScout</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false" data-menu-toggle>Menu</button>
+        <ul class="nav-links" id="primary-navigation" data-navigation>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="players.html" aria-current="page">Player Market</a></li>
+          <li><a href="franchises.html">Franchises</a></li>
+          <li><a href="auction.html">Auction</a></li>
+          <li><a href="scouting.html">Scouting</a></li>
+          <li><a href="analytics.html">Analytics</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="market-main">
+      <div class="container">
+        <header class="page-heading">
+          <div>
+            <p class="eyebrow">IPL 2027 auction register</p>
+            <h1>Player market</h1>
+            <p>
+              Search official IPL auction records, combine filters and inspect
+              available performance data for recruitment decisions.
+            </p>
+          </div>
+          <span class="data-status" role="status" data-market-status>Loading player records...</span>
+        </header>
+
+        <form class="filter-panel" data-player-filters>
+          <div class="filter-grid">
+            <div class="filter-group filter-group-wide">
+              <label for="player-search">Player name</label>
+              <input id="player-search" name="search" type="search" placeholder="Search by player name">
+            </div>
+            <div class="filter-group">
+              <label for="role">Playing role</label>
+              <select id="role" name="role">
+                <option value="">All roles</option>
+                <option>Batsman</option>
+                <option>Bowler</option>
+                <option>All-rounder</option>
+                <option>Wicketkeeper</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="nationality">Nationality</label>
+              <select id="nationality" name="nationality"><option value="">All nationalities</option></select>
+            </div>
+            <div class="filter-group">
+              <label for="availability">Availability</label>
+              <select id="availability" name="availability">
+                <option value="">All availability</option>
+                <option>Available</option>
+                <option>Retained</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="age-min">Minimum age</label>
+              <input id="age-min" name="ageMin" type="number" min="15" max="50">
+            </div>
+            <div class="filter-group">
+              <label for="age-max">Maximum age</label>
+              <input id="age-max" name="ageMax" type="number" min="15" max="50">
+            </div>
+            <div class="filter-group">
+              <label for="price-min">Minimum base price (INR)</label>
+              <input id="price-min" name="priceMin" type="number" min="0" step="1000000">
+            </div>
+            <div class="filter-group">
+              <label for="price-max">Maximum base price (INR)</label>
+              <input id="price-max" name="priceMax" type="number" min="0" step="1000000">
+            </div>
+            <div class="filter-group">
+              <label for="average-min">Minimum batting average</label>
+              <input id="average-min" name="battingAverageMin" type="number" min="0" step="0.1">
+            </div>
+            <div class="filter-group">
+              <label for="average-max">Maximum batting average</label>
+              <input id="average-max" name="battingAverageMax" type="number" min="0" step="0.1">
+            </div>
+            <div class="filter-group">
+              <label for="strike-min">Minimum strike rate</label>
+              <input id="strike-min" name="strikeRateMin" type="number" min="0" step="0.1">
+            </div>
+            <div class="filter-group">
+              <label for="strike-max">Maximum strike rate</label>
+              <input id="strike-max" name="strikeRateMax" type="number" min="0" step="0.1">
+            </div>
+            <div class="filter-group">
+              <label for="wickets-min">Minimum wickets</label>
+              <input id="wickets-min" name="wicketsMin" type="number" min="0">
+            </div>
+            <div class="filter-group">
+              <label for="wickets-max">Maximum wickets</label>
+              <input id="wickets-max" name="wicketsMax" type="number" min="0">
+            </div>
+            <div class="filter-group">
+              <label for="economy-min">Minimum economy</label>
+              <input id="economy-min" name="economyMin" type="number" min="0" step="0.1">
+            </div>
+            <div class="filter-group">
+              <label for="economy-max">Maximum economy</label>
+              <input id="economy-max" name="economyMax" type="number" min="0" step="0.1">
+            </div>
+            <div class="filter-group filter-group-wide">
+              <label for="sort">Sort players by</label>
+              <select id="sort" name="sort">
+                <option value="price-desc">Base price: high to low</option>
+                <option value="price-asc">Base price: low to high</option>
+                <option value="age-asc">Age: young to old</option>
+                <option value="age-desc">Age: old to young</option>
+                <option value="runs-desc">Runs: high to low</option>
+                <option value="strike-rate-desc">Strike rate: high to low</option>
+                <option value="wickets-desc">Wickets: high to low</option>
+              </select>
+            </div>
+          </div>
+          <div class="filter-actions">
+            <p data-result-count>0 players</p>
+            <button type="button" data-clear-filters>Clear filters</button>
+          </div>
+        </form>
+
+        <section class="table-shell" aria-label="Player market results">
+          <div class="table-scroll">
+            <table class="market-table">
+              <thead>
+                <tr>
+                  <th>Player</th>
+                  <th>Role</th>
+                  <th>Nationality</th>
+                  <th>Age</th>
+                  <th>Base price</th>
+                  <th>Availability</th>
+                  <th>Average</th>
+                  <th>Strike rate</th>
+                  <th>Wickets</th>
+                  <th>Economy</th>
+                </tr>
+              </thead>
+              <tbody data-player-table-body>
+                <tr><td colspan="10" class="empty-state">Loading player records...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <nav class="pagination" aria-label="Player results pages" data-pagination></nav>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>IPLScout &mdash; CSE311 database project prototype</span>
+        <span class="footer-note">Official IPL auction roster &middot; <span data-current-year></span></span>
+      </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+    <script src="../data/data.js?v=1797329145483"></script>
+    <script src="../js/data-loader.js"></script>
+    <script src="../js/player-functions.js"></script>
+  </body>
+</html>

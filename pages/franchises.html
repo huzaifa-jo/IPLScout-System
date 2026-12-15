@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse IPL franchises, purses and acquired players.">
+    <title>Franchises | IPLScout</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/franchise-auction.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Primary navigation">
+        <a class="brand" href="../index.html" aria-label="IPLScout home"><span class="brand-mark" aria-hidden="true">IS</span><span>IPLScout</span></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false" data-menu-toggle>Menu</button>
+        <ul class="nav-links" id="primary-navigation" data-navigation>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="players.html">Player Market</a></li>
+          <li><a href="franchises.html" aria-current="page">Franchises</a></li>
+          <li><a href="auction.html">Auction</a></li>
+          <li><a href="scouting.html">Scouting</a></li>
+          <li><a href="analytics.html">Analytics</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="franchise-main">
+      <div class="container">
+        <header class="page-heading">
+          <div>
+            <p class="eyebrow">IPL 2027 franchise directory</p>
+            <h1>Franchise directory</h1>
+            <p>Compare official remaining purses and recorded player acquisitions across the ten IPL franchises.</p>
+          </div>
+          <span class="data-status" role="status" data-franchise-status>Loading franchises...</span>
+        </header>
+
+        <section class="franchise-grid" aria-label="IPL franchises" data-franchise-grid></section>
+        <section class="franchise-profile" data-franchise-profile hidden></section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>IPLScout &mdash; CSE311 database project prototype</span>
+        <span class="footer-note">Official IPL 2027 purse data &middot; <span data-current-year></span></span>
+      </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+    <script src="../data/data.js?v=1797329145483"></script>
+    <script src="../js/data-loader.js"></script>
+    <script src="../js/franchise-functions.js"></script>
+  </body>
+</html>

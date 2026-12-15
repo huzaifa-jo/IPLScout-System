@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scouting | IPLScout</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/scouting-analytics.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Primary navigation">
+        <a class="brand" href="../index.html"><span class="brand-mark">IS</span><span>IPLScout</span></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false" data-menu-toggle>Menu</button>
+        <ul class="nav-links" id="primary-navigation" data-navigation>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="players.html">Player Market</a></li>
+          <li><a href="franchises.html">Franchises</a></li>
+          <li><a href="auction.html">Auction</a></li>
+          <li><a href="scouting.html" aria-current="page">Scouting</a></li>
+          <li><a href="analytics.html">Analytics</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="scouting-main">
+      <div class="container">
+        <header class="page-heading">
+          <div>
+            <p class="eyebrow">Recruitment workspace</p>
+            <h1>Scouting &amp; shortlists</h1>
+            <p>Build franchise-specific lists, record coaching observations and move directly into player comparison.</p>
+          </div>
+          <span class="data-status" role="status" data-scouting-status>Loading scouting workspace...</span>
+        </header>
+
+        <div class="scouting-grid">
+          <section class="workspace-panel">
+            <h2>Create a shortlist</h2>
+            <form class="workspace-form" data-create-shortlist>
+              <div class="workspace-field"><label for="shortlist-name">List name</label><input id="shortlist-name" name="name" required placeholder="e.g. Pace bowling targets"></div>
+              <div class="workspace-field"><label for="shortlist-franchise">Franchise</label><select id="shortlist-franchise" name="franchise" data-create-franchise required></select></div>
+              <button type="submit">Create shortlist</button>
+            </form>
+          </section>
+
+          <section class="workspace-panel">
+            <h2>Add a player</h2>
+            <form class="workspace-form" data-add-player>
+              <div class="workspace-field"><label for="add-shortlist">Shortlist</label><select id="add-shortlist" data-shortlist-select required></select></div>
+              <div class="workspace-field"><label for="add-player">Player</label><select id="add-player" data-shortlist-player required></select></div>
+              <button type="submit">Add to shortlist</button>
+            </form>
+          </section>
+
+          <section class="workspace-panel shortlists-section">
+            <h2>Scouting lists</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>List name</th><th>Franchise</th><th>Players</th><th>Count</th><th>Action</th></tr></thead>
+                <tbody data-shortlist-table></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="workspace-panel">
+            <h2>Add a scouting report</h2>
+            <form class="workspace-form" data-report-form>
+              <div class="workspace-field"><label for="report-player">Player</label><select id="report-player" name="player" data-report-player required></select></div>
+              <div class="workspace-field"><label for="report-franchise">Franchise</label><select id="report-franchise" name="franchise" data-report-franchise required></select></div>
+              <div class="workspace-field"><label for="report-rating">Rating (1-10)</label><input id="report-rating" name="rating" type="number" min="1" max="10" step="0.1" required></div>
+              <div class="workspace-field"><label for="report-notes">Coach or manager notes</label><textarea id="report-notes" name="notes" required></textarea></div>
+              <button type="submit">Save report</button>
+            </form>
+          </section>
+
+          <section class="workspace-panel reports-section">
+            <h2>Scouting reports</h2>
+            <div class="table-wrap">
+              <table class="data-table"><thead><tr><th>Player</th><th>Franchise</th><th>Rating</th><th>Notes</th></tr></thead><tbody data-report-table></tbody></table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-inner"><span>IPLScout &mdash; CSE311 database project prototype</span><span class="footer-note">Local scouting workspace &middot; <span data-current-year></span></span></div></footer>
+    <script src="../js/app.js"></script>
+    <script src="../data/data.js?v=1797329145483"></script>
+    <script src="../js/data-loader.js"></script>
+    <script src="../js/scouting-functions.js"></script>
+  </body>
+</html>
