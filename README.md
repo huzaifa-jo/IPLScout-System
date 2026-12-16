@@ -2,7 +2,7 @@
 ### IPL Cricket Auction & Scouting System
 
 IPLScout is a web-based cricket auction and scouting platform designed to simulate IPL franchise management. It allows users to explore players, analyse their performances, and manage simulated player auctions and franchise squads.
-Check it out ----> https://huzaifa-jo.github.io/IPLScout-System/
+Check it out ----> https://huzaifa-jo.github.io/IPLScout-System/ (NOTE: Github cannot execute PHP/MYSQL commands so some datas cant be read, use xammpp)
 
 ## Features
 
