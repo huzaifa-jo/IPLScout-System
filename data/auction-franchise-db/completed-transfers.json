@@ -1,0 +1,38 @@
+[
+  {
+    "deal_id": "DL001",
+    "player_id": "PL001",
+    "franchise_id": "FR005",
+    "final_price": 75000000
+  },
+  {
+    "deal_id": "DL002",
+    "player_id": "PL002",
+    "franchise_id": "FR009",
+    "final_price": 120000000
+  },
+  {
+    "deal_id": "DL003",
+    "player_id": "PL006",
+    "franchise_id": "FR009",
+    "final_price": 220000000
+  },
+  {
+    "deal_id": "DL004",
+    "player_id": "PL012",
+    "franchise_id": "FR004",
+    "final_price": 160000000
+  },
+  {
+    "deal_id": "DL005",
+    "player_id": "PL007",
+    "franchise_id": "FR002",
+    "final_price": 175000000
+  },
+  {
+    "deal_id": "DL006",
+    "player_id": "PL011",
+    "franchise_id": "FR002",
+    "final_price": 195000000
+  }
+]

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="IPLScout is a relational database project for scouting players, managing IPL auctions and analysing recruitment data."
+    >
+    <title>IPLScout | Cricket Auction &amp; Scouting System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Primary navigation">
+        <a class="brand" href="index.html" aria-label="IPLScout home">
+          <span class="brand-mark" aria-hidden="true">IS</span>
+          <span>IPLScout</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-controls="primary-navigation"
+          aria-expanded="false"
+          data-menu-toggle
+        >
+          Menu
+        </button>
+
+        <ul class="nav-links" id="primary-navigation" data-navigation>
+          <li><a href="pages/dashboard.html">Dashboard</a></li>
+          <li><a href="pages/players.html">Player Market</a></li>
+          <li><a href="pages/franchises.html">Franchises</a></li>
+          <li><a href="pages/auction.html">Auction</a></li>
+          <li><a href="pages/scouting.html">Scouting</a></li>
+          <li><a href="pages/analytics.html">Analytics</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">Cricket recruitment intelligence</p>
+            <h1 id="hero-title">Scout smarter. <span>Bid with confidence.</span></h1>
+            <p class="hero-copy">
+              A relational database-driven workspace for discovering players,
+              analysing performance and running realistic IPL auction scenarios.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="pages/players.html">Explore player market</a>
+              <a class="button button-secondary" href="pages/analytics.html">Open analytics</a>
+            </div>
+          </div>
+
+          <aside class="hero-panel" aria-label="Recruitment workflow">
+            <div class="hero-panel-title">
+              <h2>Recruitment workflow</h2>
+              <span class="status-pill">Prototype</span>
+            </div>
+            <ol class="pipeline">
+              <li>
+                <span class="pipeline-number">01</span>
+                <span><strong>Discover</strong><span>Search and filter the player market.</span></span>
+              </li>
+              <li>
+                <span class="pipeline-number">02</span>
+                <span><strong>Evaluate</strong><span>Compare data, form and scouting reports.</span></span>
+              </li>
+              <li>
+                <span class="pipeline-number">03</span>
+                <span><strong>Recruit</strong><span>Build shortlists and simulate bids.</span></span>
+              </li>
+              <li>
+                <span class="pipeline-number">04</span>
+                <span><strong>Analyse</strong><span>Compare performance, value and recruitment risk.</span></span>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="capabilities-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Platform capabilities</p>
+            <h2 id="capabilities-title">One workspace for the complete auction cycle</h2>
+            <p>
+              IPLScout separates auction records from scouting and performance data,
+              keeping every view traceable to its source relation.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <span class="card-index">01 / MARKET</span>
+              <h3>Player intelligence</h3>
+              <p>
+                Search a structured player market with role, nationality, price,
+                availability and performance filters.
+              </p>
+              <a href="pages/players.html">View player market &rarr;</a>
+            </article>
+
+            <article class="feature-card">
+              <span class="card-index">02 / AUCTION</span>
+              <h3>Franchise simulation</h3>
+              <p>
+                Manage purses, submit bids and record completed transfers with
+                validation against available budget.
+              </p>
+              <a href="pages/auction.html">Open auction room &rarr;</a>
+            </article>
+
+            <article class="feature-card">
+              <span class="card-index">03 / DATABASE</span>
+              <h3>Recruitment analytics</h3>
+              <p>
+                Explore structured recruitment data through analytics, comparisons
+                and scouting workflows.
+              </p>
+              <a href="pages/analytics.html">Explore analytics &rarr;</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="system-band" aria-labelledby="system-title">
+        <div class="container system-grid">
+          <div>
+            <p class="eyebrow">Database-first architecture</p>
+            <h2 id="system-title">Structured data, clear relationships</h2>
+            <p>
+              IPLScout separates auction records from scouting and performance data,
+              giving every dashboard metric a traceable source relation.
+            </p>
+          </div>
+          <div class="db-tags" aria-label="Database domains">
+            <span class="db-tag">Franchises</span>
+            <span class="db-tag">Players</span>
+            <span class="db-tag">Auction Bids</span>
+            <span class="db-tag">Transfers</span>
+            <span class="db-tag">Performance</span>
+            <span class="db-tag">Reports</span>
+            <span class="db-tag">Shortlists</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>IPLScout &mdash; CSE311 database project prototype</span>
+        <span class="footer-note">
+          Illustrative data &middot; <span data-current-year></span>
+        </span>
+      </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

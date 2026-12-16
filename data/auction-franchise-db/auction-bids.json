@@ -1,0 +1,66 @@
+[
+  {
+    "bid_id": "BID001",
+    "player_id": "PL001",
+    "franchise_id": "FR005",
+    "bid_amount": 75000000,
+    "status": "Accepted",
+    "bid_date": "2026-05-28"
+  },
+  {
+    "bid_id": "BID002",
+    "player_id": "PL002",
+    "franchise_id": "FR009",
+    "bid_amount": 120000000,
+    "status": "Accepted",
+    "bid_date": "2026-05-29"
+  },
+  {
+    "bid_id": "BID003",
+    "player_id": "PL008",
+    "franchise_id": "FR010",
+    "bid_amount": 180000000,
+    "status": "Pending",
+    "bid_date": "2026-06-02"
+  },
+  {
+    "bid_id": "BID004",
+    "player_id": "PL009",
+    "franchise_id": "FR007",
+    "bid_amount": 150000000,
+    "status": "Pending",
+    "bid_date": "2026-06-03"
+  },
+  {
+    "bid_id": "BID005",
+    "player_id": "PL006",
+    "franchise_id": "FR009",
+    "bid_amount": 220000000,
+    "status": "Accepted",
+    "bid_date": "2026-06-04"
+  },
+  {
+    "bid_id": "BID006",
+    "player_id": "PL012",
+    "franchise_id": "FR004",
+    "bid_amount": 160000000,
+    "status": "Accepted",
+    "bid_date": "2026-06-05"
+  },
+  {
+    "bid_id": "BID007",
+    "player_id": "PL007",
+    "franchise_id": "FR002",
+    "bid_amount": 175000000,
+    "status": "Accepted",
+    "bid_date": "2026-06-06"
+  },
+  {
+    "bid_id": "BID008",
+    "player_id": "PL011",
+    "franchise_id": "FR002",
+    "bid_amount": 195000000,
+    "status": "Accepted",
+    "bid_date": "2026-06-07"
+  }
+]
