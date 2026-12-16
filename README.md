@@ -13,18 +13,28 @@ Check it out ----> https://huzaifa-jo.github.io/IPLScout-System/
 - **Franchise Management:** Manage teams, squads, and auction budgets.
 - **Scouting:** Create scouting reports and maintain player shortlists.
 
-## Technologies Used
+Technologies Used
 
-- HTML
-- CSS
-- JavaScript
-- JSON
-- LocalStorage
+HTML, CSS and JavaScript
 
-## Future Development
+PHP (backend)
 
-The project is planned to be extended with PHP and MySQL to introduce database-driven functionality and persistent data management.
+MySQL (database)
 
----
+MySQLi and JSON API responses
 
-**IPLScout** — Bringing cricket scouting and auction management together.
+Database
+
+The system uses a MySQL database named iplscout_db, containing nine tables covering players, franchises, performance records, auction transactions, scouting and season history.
+
+Installation & Setup
+
+Install XAMPP and start Apache and MySQL.
+
+Place the project folder inside htdocs.
+
+Open phpMyAdmin and import database/iplscout_db.sql.
+
+Visit http://localhost/IPLScout-System/ in your browser.
+
+Note: Importing the provided SQL file recreates the iplscout_db database.
