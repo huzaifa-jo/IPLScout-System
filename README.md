@@ -15,26 +15,19 @@ Check it out ----> https://huzaifa-jo.github.io/IPLScout-System/
 
 Technologies Used
 
-HTML, CSS and JavaScript
-
+**HTML, CSS and JavaScript
 PHP (backend)
-
 MySQL (database)
-
-MySQLi and JSON API responses
+MySQLi and JSON API responses**
 
 Database
-
 The system uses a MySQL database named iplscout_db, containing nine tables covering players, franchises, performance records, auction transactions, scouting and season history.
 
 Installation & Setup
 
 Install XAMPP and start Apache and MySQL.
-
 Place the project folder inside htdocs.
-
 Open phpMyAdmin and import database/iplscout_db.sql.
-
 Visit http://localhost/IPLScout-System/ in your browser.
 
 Note: Importing the provided SQL file recreates the iplscout_db database.
