@@ -1,9 +1,3 @@
-const currencyFormatter = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  maximumFractionDigits: 0
-});
-
 const scoutingElements = {
   form: document.querySelector("[data-shortlist-form]"),
   shortlistSelect: document.querySelector("[data-shortlist-select]"),
@@ -17,264 +11,222 @@ const scoutingElements = {
   reportTable: document.querySelector("[data-report-table]")
 };
 
-let scoutingData;
+let scoutingState = null;
 
-function getState() {
-  try {
-    return JSON.parse(window.localStorage.getItem("iplscout-scouting-state")) || {
-      shortlists: [],
-      shortlistPlayers: [],
-      reports: []
-    };
-  } catch (error) {
-    console.error("Unable to read saved scouting state.", error);
-    return { shortlists: [], shortlistPlayers: [], reports: [] };
-  }
+function setStatus(message, isError = false) {
+  scoutingElements.status.textContent = message;
+  scoutingElements.status.classList.toggle("status-error", isError);
 }
 
-function saveState(state) {
-  window.localStorage.setItem("iplscout-scouting-state", JSON.stringify(state));
-}
-
-function getShortlists() {
-  const state = getState();
-  return [...scoutingData.shortlists, ...state.shortlists];
-}
-
-function getShortlistPlayers() {
-  const state = getState();
-  return [...scoutingData.shortlistPlayers, ...state.shortlistPlayers];
-}
-
-function getReports() {
-  const state = getState();
-  return [...scoutingData.scoutingReports, ...state.reports];
-}
-
-function populateSelections() {
-  const shortlists = getShortlists();
-  const playerOptions = [...scoutingData.players]
-    .sort((a, b) => a.name.localeCompare(b.name))
+function populateSelections(preserveDropdowns = true) {
+  const previousShortlist = preserveDropdowns ? scoutingElements.shortlistSelect.value : "";
+  const playerOptions = scoutingState.players
     .map(
       (player) =>
-        `<option value="${player.player_id}">${player.name} - ${player.role}</option>`
-    );
+        `<option value="${escapeHtml(player.player_id)}">${escapeHtml(player.name)} - ${escapeHtml(player.role)}</option>`
+    )
+    .join("");
 
   scoutingElements.shortlistSelect.innerHTML = [
     '<option value="">Select shortlist</option>',
-    ...shortlists.map(
-      (list) => `<option value="${list.shortlist_id}">${list.list_name}</option>`
+    ...scoutingState.shortlists.map(
+      (list) => `<option value="${escapeHtml(list.shortlist_id)}">${escapeHtml(list.list_name)}</option>`
     )
   ].join("");
-  scoutingElements.playerSelect.innerHTML =
-    '<option value="">Select player</option>' + playerOptions.join("");
-  scoutingElements.reportPlayer.innerHTML =
-    '<option value="">Select player</option>' + playerOptions.join("");
+
+  if (previousShortlist) {
+    scoutingElements.shortlistSelect.value = previousShortlist;
+  }
+
+  scoutingElements.playerSelect.innerHTML = '<option value="">Select player</option>' + playerOptions;
+  scoutingElements.reportPlayer.innerHTML = '<option value="">Select player</option>' + playerOptions;
+
   const franchiseOptions = [
     '<option value="">Select franchise</option>',
-    ...scoutingData.franchises.map(
+    ...scoutingState.franchises.map(
       (franchise) =>
-        `<option value="${franchise.franchise_id}">${franchise.name}</option>`
+        `<option value="${escapeHtml(franchise.franchise_id)}">${escapeHtml(franchise.name)}</option>`
     )
-  ];
-  scoutingElements.reportFranchise.innerHTML = franchiseOptions.join("");
-  scoutingElements.createFranchise.innerHTML = franchiseOptions.join("");
+  ].join("");
+
+  scoutingElements.reportFranchise.innerHTML = franchiseOptions;
+  scoutingElements.createFranchise.innerHTML = franchiseOptions;
 }
 
 function renderShortlists() {
-  const shortlists = getShortlists();
-  const shortlistPlayers = getShortlistPlayers();
-  const playersById = new Map(
-    scoutingData.players.map((player) => [player.player_id, player])
-  );
-  const franchisesById = new Map(
-    scoutingData.franchises.map((franchise) => [
-      franchise.franchise_id,
-      franchise
-    ])
-  );
+  const { shortlists, shortlistPlayers } = scoutingState;
 
-  scoutingElements.list.innerHTML = shortlists
-    .map((shortlist) => {
-      const members = shortlistPlayers.filter(
-        (item) => item.shortlist_id === shortlist.shortlist_id
-      );
-      const franchise = franchisesById.get(shortlist.franchise_id);
+  scoutingElements.list.innerHTML = shortlists.length
+    ? shortlists
+        .map((shortlist) => {
+          const members = shortlistPlayers.filter(
+            (item) => item.shortlist_id === shortlist.shortlist_id
+          );
 
-      const playerNames = members.length
-        ? members
-            .map((item) => {
-              const player = playersById.get(item.player_id);
-              return `
-                <span class="shortlist-player">
-                  ${player?.name || item.player_id}
-                  <button type="button" data-remove-player="${shortlist.shortlist_id}:${item.player_id}" aria-label="Remove ${player?.name || "player"}">x</button>
-                </span>
-              `;
-            })
-            .join("")
-        : '<span class="profile-empty">No players added</span>';
-      const compareLink =
-        members.length > 1
-          ? `<a href="comparison.html?players=${members
-              .map((item) => item.player_id)
-              .join(",")}">Compare</a>`
-          : '<span class="table-muted">Add 2+ players</span>';
+          const playerNames = members.length
+            ? members
+                .map(
+                  (item) => `
+                    <span class="shortlist-player">
+                      ${escapeHtml(item.player_name || item.player_id)}
+                      <button
+                        type="button"
+                        data-remove-player="${escapeHtml(shortlist.shortlist_id)}:${escapeHtml(item.player_id)}"
+                        aria-label="Remove ${escapeHtml(item.player_name || "player")}"
+                      >x</button>
+                    </span>
+                  `
+                )
+                .join("")
+            : '<span class="profile-empty">No players added</span>';
 
-      return `
-        <tr>
-          <td><strong>${shortlist.list_name}</strong></td>
-          <td>${franchise?.name || shortlist.franchise_id}</td>
-          <td><div class="shortlist-player-list">${playerNames}</div></td>
-          <td>${members.length}</td>
-          <td>${compareLink}</td>
-        </tr>
-      `;
-    })
-    .join("");
-}
+          const compareLink =
+            members.length > 1
+              ? `<a href="comparison.html?players=${members
+                  .map((item) => encodeURIComponent(item.player_id))
+                  .join(",")}">Compare</a>`
+              : '<span class="table-muted">Add 2+ players</span>';
 
-function renderReports() {
-  const reports = getReports();
-  const playersById = new Map(
-    scoutingData.players.map((player) => [player.player_id, player])
-  );
-
-  scoutingElements.reportTable.innerHTML = reports.length
-    ? [...reports]
-        .sort((a, b) => b.rating - a.rating)
-        .map((report) => {
-          const player = playersById.get(report.player_id);
           return `
             <tr>
-              <td>${player?.name || report.player_id}</td>
-              <td>${report.franchise_id}</td>
-              <td><span class="rating-score">${report.rating}/10</span></td>
-              <td>${report.notes}</td>
+              <td><strong>${escapeHtml(shortlist.list_name)}</strong></td>
+              <td>${escapeHtml(shortlist.franchise_name || shortlist.franchise_id)}</td>
+              <td><div class="shortlist-player-list">${playerNames}</div></td>
+              <td>${members.length}</td>
+              <td>${compareLink}</td>
             </tr>
           `;
         })
         .join("")
+    : '<tr><td colspan="5" class="empty-state">No scouting lists created.</td></tr>';
+}
+
+function renderReports() {
+  const { reports } = scoutingState;
+
+  scoutingElements.reportTable.innerHTML = reports.length
+    ? reports
+        .map(
+          (report) => `
+            <tr>
+              <td>${escapeHtml(report.player_name || report.player_id)}</td>
+              <td>${escapeHtml(report.franchise_short_name || report.franchise_id)}</td>
+              <td><span class="rating-score">${report.rating}/10</span></td>
+              <td>${escapeHtml(report.notes)}</td>
+            </tr>
+          `
+        )
+        .join("")
     : '<tr><td colspan="4" class="empty-state">No scouting reports have been recorded.</td></tr>';
 }
 
-function createShortlist(event) {
+async function createShortlist(event) {
   event.preventDefault();
-  const formData = new FormData(event.currentTarget);
+  const form = event.currentTarget;
+  const formData = new FormData(form);
   const name = formData.get("name")?.toString().trim();
   const franchiseId = formData.get("franchise")?.toString();
 
   if (!name || !franchiseId) {
-    scoutingElements.status.textContent = "Enter a shortlist name and franchise.";
-    scoutingElements.status.classList.add("status-error");
+    setStatus("Enter a shortlist name and franchise.", true);
     return;
   }
 
-  const state = getState();
-  const shortlist = {
-    shortlist_id: `SL-${Date.now()}`,
-    franchise_id: franchiseId,
-    list_name: name
-  };
-  state.shortlists.push(shortlist);
-  saveState(state);
-  event.currentTarget.reset();
-  populateSelections();
-  renderShortlists();
-  scoutingElements.status.textContent = `"${name}" was created.`;
-  scoutingElements.status.classList.remove("status-error");
+  try {
+    const response = await apiPost("scouting.php", {
+      action: "create_shortlist",
+      name,
+      franchise_id: franchiseId
+    });
+    scoutingState = response;
+    form.reset();
+    populateSelections(false);
+    renderShortlists();
+    setStatus(response.message || `"${name}" was created.`);
+  } catch (error) {
+    console.error(error);
+    setStatus(error.message || "Could not create shortlist.", true);
+  }
 }
 
-function addPlayer(event) {
+async function addPlayer(event) {
   event.preventDefault();
   const shortlistId = scoutingElements.shortlistSelect.value;
   const playerId = scoutingElements.playerSelect.value;
 
   if (!shortlistId || !playerId) {
-    scoutingElements.status.textContent = "Select both a shortlist and player.";
-    scoutingElements.status.classList.add("status-error");
+    setStatus("Select both a shortlist and player.", true);
     return;
   }
 
-  const members = getShortlistPlayers();
-  if (
-    members.some(
-      (item) =>
-        item.shortlist_id === shortlistId && item.player_id === playerId
-    )
-  ) {
-    scoutingElements.status.textContent = "This player is already on the shortlist.";
-    scoutingElements.status.classList.add("status-error");
-    return;
+  try {
+    const response = await apiPost("scouting.php", {
+      action: "add_player",
+      shortlist_id: shortlistId,
+      player_id: playerId
+    });
+    scoutingState = response;
+    renderShortlists();
+    setStatus(response.message || "Player added to the shortlist.");
+  } catch (error) {
+    console.error(error);
+    setStatus(error.message || "Could not add player to shortlist.", true);
   }
-
-  const state = getState();
-  state.shortlistPlayers.push({ shortlist_id: shortlistId, player_id: playerId });
-  saveState(state);
-  renderShortlists();
-  scoutingElements.status.textContent = "Player added to the shortlist.";
-  scoutingElements.status.classList.remove("status-error");
 }
 
-function removePlayer(key) {
+async function removePlayer(key) {
   const [shortlistId, playerId] = key.split(":");
-  const state = getState();
-  state.shortlistPlayers = state.shortlistPlayers.filter(
-    (item) =>
-      !(item.shortlist_id === shortlistId && item.player_id === playerId)
-  );
 
-  const baseMembers = scoutingData.shortlistPlayers.filter(
-    (item) =>
-      !(item.shortlist_id === shortlistId && item.player_id === playerId)
-  );
-  if (baseMembers.length !== scoutingData.shortlistPlayers.length) {
-    scoutingElements.status.textContent =
-      "The sample shortlist is read-only. Create a shortlist to manage its players.";
-    scoutingElements.status.classList.add("status-error");
-    return;
+  try {
+    const response = await apiDelete("scouting.php", {
+      shortlist_id: shortlistId,
+      player_id: playerId
+    });
+    scoutingState = response;
+    renderShortlists();
+    setStatus(response.message || "Player removed from the shortlist.");
+  } catch (error) {
+    console.error(error);
+    setStatus(error.message || "Could not remove player from shortlist.", true);
   }
-
-  saveState(state);
-  renderShortlists();
-  scoutingElements.status.textContent = "Player removed from the shortlist.";
-  scoutingElements.status.classList.remove("status-error");
 }
 
-function saveReport(event) {
+async function saveReport(event) {
   event.preventDefault();
-  const formData = new FormData(event.currentTarget);
+  const form = event.currentTarget;
+  const formData = new FormData(form);
   const playerId = formData.get("player")?.toString();
   const franchiseId = formData.get("franchise")?.toString();
   const rating = Number(formData.get("rating"));
   const notes = formData.get("notes")?.toString().trim();
 
   if (!playerId || !franchiseId || !notes || rating < 1 || rating > 10) {
-    scoutingElements.status.textContent =
-      "Complete every report field with a rating from 1 to 10.";
-    scoutingElements.status.classList.add("status-error");
+    setStatus("Complete every report field with a rating from 1 to 10.", true);
     return;
   }
 
-  const state = getState();
-  state.reports.push({
-    report_id: `RP-${Date.now()}`,
-    player_id: playerId,
-    franchise_id: franchiseId,
-    rating,
-    notes
-  });
-  saveState(state);
-  event.currentTarget.reset();
-  renderReports();
-  scoutingElements.status.textContent = "Scouting report saved.";
-  scoutingElements.status.classList.remove("status-error");
+  try {
+    const response = await apiPost("scouting.php", {
+      action: "save_report",
+      player_id: playerId,
+      franchise_id: franchiseId,
+      rating,
+      notes
+    });
+    scoutingState = response;
+    form.reset();
+    renderReports();
+    setStatus(response.message || "Scouting report saved.");
+  } catch (error) {
+    console.error(error);
+    setStatus(error.message || "Could not save scouting report.", true);
+  }
 }
 
 async function initialiseScouting() {
   try {
-    scoutingData = await loadAllData();
-    populateSelections();
+    scoutingState = await apiGet("scouting.php");
+    populateSelections(false);
     renderShortlists();
     renderReports();
 
@@ -291,11 +243,10 @@ async function initialiseScouting() {
       }
     });
     scoutingElements.reportForm.addEventListener("submit", saveReport);
-    scoutingElements.status.textContent = "Scouting workspace ready.";
+    setStatus("Scouting workspace synced with MySQL.");
   } catch (error) {
     console.error(error);
-    scoutingElements.status.textContent = "Scouting data could not load.";
-    scoutingElements.status.classList.add("status-error");
+    setStatus(error.message || "Scouting data could not load.", true);
   }
 }
 

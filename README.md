@@ -1,98 +1,33 @@
-# IPLScout
+# IPLScout 🏏
+### IPL Cricket Auction & Scouting System
 
-IPLScout is a frontend prototype for a cricket auction and scouting system built
-around two logical database domains:
+IPLScout is a web-based cricket auction and scouting platform designed to simulate IPL franchise management. It allows users to explore players, analyse their performances, and manage simulated player auctions and franchise squads.
+Check it out ----> https://huzaifa-jo.github.io/IPLScout-System/ (NOTE: Github cannot execute PHP/MYSQL commands so some datas cant be read, use xammpp)
 
-1. Auction and franchise management
-2. Scouting and performance analytics
+## Features
 
-The current implementation uses HTML, CSS, JavaScript and JSON datasets. These
-JSON collections are temporary frontend sources and are not presented as a
-relational database. The project keeps data retrieval separate from presentation
-so it can be migrated to server-side processing and relational storage later.
+- **Player Database:** Browse and explore available players.
+- **Player Statistics:** View player profiles and performance records.
+- **Player Comparison:** Compare players based on their statistics.
+- **Auction Management:** Simulate bidding and player purchases.
+- **Franchise Management:** Manage teams, squads, and auction budgets.
+- **Scouting:** Create scouting reports and maintain player shortlists.
 
-## Planned structure
+Technologies Used
 
-```text
-IPLScout/
-├── index.html
-├── pages/
-│   ├── dashboard.html
-│   ├── players.html
-│   ├── player-details.html
-│   ├── franchises.html
-│   ├── auction.html
-│   ├── scouting.html
-│   ├── comparison.html
-│   └── analytics.html
-├── css/
-│   ├── style.css
-│   ├── dashboard.css
-│   ├── players.css
-│   └── components.css
-├── js/
-│   ├── app.js
-│   ├── data-loader.js
-│   ├── player-functions.js
-│   ├── auction-functions.js
-│   ├── scouting-functions.js
-│   └── analytics-functions.js
-├── data/
-│   ├── data.js
-│   ├── auction-franchise-db/
-│   │   ├── franchises.json
-│   │   ├── players.json
-│   │   ├── auction-bids.json
-│   │   └── completed-transfers.json
-│   └── scouting-performance-db/
-│       ├── current-performance.json
-│       ├── scouting-reports.json
-│       ├── shortlists.json
-│       └── shortlist-players.json
-├── season-history.json
-└── README.md
-```
+**HTML, CSS and JavaScript
+PHP (backend)
+MySQL (database)
+MySQLi and JSON API responses**
 
-## Stage 1
+Database
+The system uses a MySQL database named iplscout_db, containing nine tables covering players, franchises, performance records, auction transactions, scouting and season history.
 
-Stage 1 establishes the landing page, responsive global navigation, shared visual
-system and reusable component styles. Page-specific features and datasets will
-be introduced in later stages.
+Installation & Setup
 
-## Stage 2
+Install XAMPP and start Apache and MySQL.
+Place the project folder inside htdocs.
+Open phpMyAdmin and import database/iplscout_db.sql.
+Visit http://localhost/IPLScout-System/ in your browser.
 
-Stage 2 adds the dashboard, central data loader, all eight relational collections
-and a season archive covering IPL 2008-2026. Dashboard figures are calculated
-from the datasets. 2026 season results and award leaders are sourced from the
-official IPL website and the 2026 season record; player and auction values
-marked `illustrative` are clearly identified as prototype data.
-
-## Stage 4
-
-Stage 4 adds the franchise directory and auction room. The directory uses the ten
-official IPL 2027 remaining purses and calculates acquired-player counts and
-recorded spending from the transfer relation. The auction room uses the official
-base prices, validates bids against the highest current bid and remaining purse,
-and persists simulated bids and completed purchases in localStorage.
-
-## Stage 5
-
-Stage 5 adds the scouting workspace, player comparison and manager-focused
-analytics. Shortlists and scouting reports persist locally. Analytics uses
-CSS-rendered doughnut and bar charts, with explicit coverage labels: roster and
-auction insights use all 294 records, while performance rankings use IPL
-2008-2024 aggregate records generated from the complete ball-by-ball dataset.
-
-The JSON files are loaded when the project is served through Live Server. A
-browser-compatible data bundle is also included so the dashboard remains usable
-when `dashboard.html` is opened directly from the local file system.
-
-## Stage 3
-
-Stage 3 adds the player market and player profile pages. The market uses the
-official IPL 2027 auction register for 282 players, which is already below the
-requested 500-player cap. The original 12 prototype records remain for existing
-dashboard and relational examples, for a total of 294 records. Official fields
-include name, role, nationality, age, base price, capped status, availability
-and auction lot. Performance fields remain unavailable unless a matching
-prototype record exists.
+Note: Importing the provided SQL file recreates the iplscout_db database.

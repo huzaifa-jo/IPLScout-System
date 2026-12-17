@@ -1,9 +1,3 @@
-const formatCurrency = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  maximumFractionDigits: 0
-});
-
 const formatCompactCurrency = new Intl.NumberFormat("en-IN", {
   style: "currency",
   currency: "INR",
@@ -25,179 +19,148 @@ const elements = {
   seasonHistory: document.querySelector("[data-season-history]")
 };
 
-function byId(records, idField) {
-  return new Map(records.map((record) => [record[idField], record]));
+function renderMetrics(metrics) {
+  elements.playerCount.textContent = metrics.playerCount.toLocaleString("en-IN");
+  elements.franchiseCount.textContent = metrics.franchiseCount.toLocaleString("en-IN");
+  elements.transferCount.textContent = metrics.transferCount.toLocaleString("en-IN");
+  elements.bidCount.textContent = metrics.bidCount.toLocaleString("en-IN");
+  elements.purseTotal.textContent = formatCompactCurrency.format(metrics.purseTotal);
 }
 
-function sum(records, field) {
-  return records.reduce((total, record) => total + Number(record[field] || 0), 0);
-}
-
-function renderMetrics(data) {
-  elements.playerCount.textContent = data.players.length.toLocaleString("en-IN");
-  elements.franchiseCount.textContent = data.franchises.length.toLocaleString("en-IN");
-  elements.transferCount.textContent = data.completedTransfers.length.toLocaleString("en-IN");
-  elements.bidCount.textContent = data.auctionBids.length.toLocaleString("en-IN");
-  elements.purseTotal.textContent = formatCompactCurrency.format(
-    sum(data.franchises, "purse_budget")
-  );
-}
-
-function renderAuctionActivity(data) {
-  const players = byId(data.players, "player_id");
-  const franchises = byId(data.franchises, "franchise_id");
-  const activity = [...data.auctionBids]
-    .sort((a, b) => b.bid_date.localeCompare(a.bid_date))
-    .slice(0, 5);
+function renderAuctionActivity(activity) {
+  if (!activity.length) {
+    elements.auctionActivity.innerHTML = '<li class="empty-state">No auction bids recorded.</li>';
+    return;
+  }
 
   elements.auctionActivity.innerHTML = activity
-    .map((bid) => {
-      const player = players.get(bid.player_id);
-      const franchise = franchises.get(bid.franchise_id);
-      return `
+    .map(
+      (bid) => `
         <li>
           <div>
-            <strong>${player.name}</strong>
-            <span>${franchise.short_name} &middot; ${bid.status}</span>
+            <strong>${escapeHtml(bid.player_name)}</strong>
+            <span>${escapeHtml(bid.franchise_short_name)} &middot; ${escapeHtml(bid.status)}</span>
           </div>
           <strong>${formatCompactCurrency.format(bid.bid_amount)}</strong>
         </li>
-      `;
-    })
+      `
+    )
     .join("");
 }
 
-function renderPerformanceHighlights(data) {
-  const players = byId(data.players, "player_id");
-  const highlights = [...data.currentPerformance]
-    .sort((a, b) => b.recent_form_index - a.recent_form_index)
-    .slice(0, 4);
-
+function renderPerformanceHighlights(highlights) {
   elements.performanceHighlights.innerHTML = highlights
     .map((stat) => {
-      const player = players.get(stat.player_id);
       const primaryMetric =
-        player.role === "Bowler"
+        stat.role === "Bowler"
           ? `${stat.wickets} wickets`
           : `${stat.runs.toLocaleString("en-IN")} runs`;
+      const score = stat.recent_form_index ?? stat.display_form_score;
 
       return `
         <li>
           <div>
-            <strong>${player.name}</strong>
-            <span>${player.role} &middot; ${primaryMetric}</span>
+            <strong>${escapeHtml(stat.player_name)}</strong>
+            <span>${escapeHtml(stat.role)} &middot; ${primaryMetric}</span>
           </div>
-          <span class="form-score">${stat.recent_form_index}</span>
+          <span class="form-score">${escapeHtml(score)}</span>
         </li>
       `;
     })
     .join("");
 }
 
-function renderSpendingChart(data) {
-  const franchises = byId(data.franchises, "franchise_id");
-  const spending = new Map();
-
-  data.completedTransfers.forEach((transfer) => {
-    spending.set(
-      transfer.franchise_id,
-      (spending.get(transfer.franchise_id) || 0) + transfer.final_price
-    );
-  });
-
-  const rows = [...spending.entries()]
-    .map(([franchise_id, amount]) => ({
-      franchise: franchises.get(franchise_id),
-      amount
-    }))
-    .sort((a, b) => b.amount - a.amount);
+function renderSpendingChart(rows) {
   const maximum = Math.max(...rows.map(({ amount }) => amount), 1);
 
-  elements.spendingChart.innerHTML = rows
-    .map(({ franchise, amount }) => `
-      <li>
-        <div class="chart-label">
-          <span>${franchise.short_name}</span>
-          <strong>${formatCompactCurrency.format(amount)}</strong>
-        </div>
-        <div class="chart-track">
-          <span
-            class="chart-fill"
-            style="width: ${(amount / maximum) * 100}%; background: ${franchise.primary_color}"
-          ></span>
-        </div>
-      </li>
-    `)
+  elements.spendingChart.innerHTML = rows.length
+    ? rows
+        .map(
+          (row) => `
+            <li>
+              <div class="chart-label">
+                <span>${escapeHtml(row.short_name)}</span>
+                <strong>${formatCompactCurrency.format(row.amount)}</strong>
+              </div>
+              <div class="chart-track">
+                <span
+                  class="chart-fill"
+                  style="width: ${(row.amount / maximum) * 100}%; background: ${escapeHtml(row.primary_color)}"
+                ></span>
+              </div>
+            </li>
+          `
+        )
+        .join("")
+    : '<li class="empty-state">No completed transfers recorded yet.</li>';
+}
+
+function renderRoleChart(roles) {
+  const maximum = Math.max(...roles.map(({ count }) => count), 1);
+
+  elements.roleChart.innerHTML = roles
+    .map(
+      ({ role, count }) => `
+        <li>
+          <div class="chart-label">
+            <span>${escapeHtml(role)}</span>
+            <strong>${count}</strong>
+          </div>
+          <div class="chart-track">
+            <span class="chart-fill chart-fill-accent" style="width: ${(count / maximum) * 100}%"></span>
+          </div>
+        </li>
+      `
+    )
     .join("");
 }
 
-function renderRoleChart(data) {
-  const counts = data.players.reduce((result, player) => {
-    result[player.role] = (result[player.role] || 0) + 1;
-    return result;
-  }, {});
-  const maximum = Math.max(...Object.values(counts), 1);
-
-  elements.roleChart.innerHTML = Object.entries(counts)
-    .map(([role, count]) => `
-      <li>
-        <div class="chart-label">
-          <span>${role}</span>
-          <strong>${count}</strong>
-        </div>
-        <div class="chart-track">
-          <span class="chart-fill chart-fill-accent" style="width: ${(count / maximum) * 100}%"></span>
-        </div>
-      </li>
-    `)
-    .join("");
-}
-
-function renderSeasonHistory(data) {
-  const latest = [...data.seasonHistory].sort((a, b) => b.season - a.season).slice(0, 5);
-
-  elements.seasonHistory.innerHTML = latest
-    .map((season) => `
-      <article class="season-card">
-        <div class="season-card-heading">
-          <span>IPL ${season.season}</span>
-          <span>${season.matches} matches</span>
-        </div>
-        <h3>${season.champion}</h3>
-        <p>defeated ${season.runner_up}</p>
-        <dl>
-          <div>
-            <dt>Orange Cap</dt>
-            <dd>${season.orange_cap} &middot; ${season.orange_cap_runs} runs</dd>
+function renderSeasonHistory(seasons) {
+  elements.seasonHistory.innerHTML = seasons
+    .map(
+      (season) => `
+        <article class="season-card">
+          <div class="season-card-heading">
+            <span>IPL ${season.season}</span>
+            <span>${season.matches} matches</span>
           </div>
-          <div>
-            <dt>Purple Cap</dt>
-            <dd>${season.purple_cap} &middot; ${season.purple_cap_wickets} wickets</dd>
-          </div>
-        </dl>
-        <a href="${season.source}" target="_blank" rel="noreferrer">Season record &rarr;</a>
-      </article>
-    `)
+          <h3>${escapeHtml(season.champion)}</h3>
+          <p>defeated ${escapeHtml(season.runner_up)}</p>
+          <dl>
+            <div>
+              <dt>Orange Cap</dt>
+              <dd>${escapeHtml(season.orange_cap)} &middot; ${season.orange_cap_runs} runs</dd>
+            </div>
+            <div>
+              <dt>Purple Cap</dt>
+              <dd>${escapeHtml(season.purple_cap)} &middot; ${season.purple_cap_wickets} wickets</dd>
+            </div>
+          </dl>
+          <a href="${escapeHtml(season.source)}" target="_blank" rel="noreferrer">Season record &rarr;</a>
+        </article>
+      `
+    )
     .join("");
 }
 
 function renderDashboard(data) {
-  renderMetrics(data);
-  renderAuctionActivity(data);
-  renderPerformanceHighlights(data);
-  renderSpendingChart(data);
-  renderRoleChart(data);
-  renderSeasonHistory(data);
-  elements.status.textContent = "All dashboard metrics loaded from the project datasets.";
+  renderMetrics(data.metrics);
+  renderAuctionActivity(data.auctionActivity);
+  renderPerformanceHighlights(data.performanceHighlights);
+  renderSpendingChart(data.spendingByFranchise);
+  renderRoleChart(data.roleDistribution);
+  renderSeasonHistory(data.seasonHistory);
+  elements.status.textContent = "All dashboard metrics loaded from MySQL.";
+  elements.status.classList.remove("status-error");
 }
 
 async function initialiseDashboard() {
   try {
-    const data = await loadAllData();
+    const data = await apiGet("dashboard.php");
     renderDashboard(data);
   } catch (error) {
     console.error(error);
-    elements.status.textContent = "The dashboard could not load its data.";
+    elements.status.textContent = error.message || "The dashboard could not load its data.";
     elements.status.classList.add("status-error");
   }
 }

@@ -32,10 +32,10 @@ function formatValue(value, type) {
   if (type === "score") {
     return `${value}/100`;
   }
-  return value;
+  return escapeHtml(value);
 }
 
-function renderComparison(players, performanceByPlayer) {
+function renderComparison(players) {
   if (players.length < 2) {
     comparisonElements.table.innerHTML =
       '<tr><td class="empty-state">Select at least two players to compare.</td></tr>';
@@ -45,50 +45,70 @@ function renderComparison(players, performanceByPlayer) {
   comparisonElements.table.innerHTML = `
     <thead>
       <tr><th>Metric</th>${players
-        .map((player) => `<th>${player.name}</th>`)
+        .map((player) => `<th>${escapeHtml(player.name)}</th>`)
         .join("")}</tr>
     </thead>
     <tbody>
       ${comparisonFields
         .map(([label, field, type]) => {
-          const values = players.map((player) => {
-            const value =
-              field in player
-                ? player[field]
-                : performanceByPlayer.get(player.player_id)?.[field];
-            return formatValue(value, type);
-          });
-          return `<tr><th>${label}</th>${values.map((value) => `<td>${value}</td>`).join("")}</tr>`;
+          const values = players.map((player) => formatValue(player[field], type));
+          return `<tr><th>${escapeHtml(label)}</th>${values.map((value) => `<td>${value}</td>`).join("")}</tr>`;
         })
         .join("")}
     </tbody>
   `;
 }
 
+async function fetchSelectedPlayers(selectedIds) {
+  if (selectedIds.length < 2) {
+    renderComparison([]);
+    comparisonElements.status.textContent =
+      `${selectedIds.length} player${selectedIds.length === 1 ? "" : "s"} selected`;
+    comparisonElements.status.classList.remove("status-error");
+    return;
+  }
+
+  try {
+    const data = await apiGet("comparison.php", { players: selectedIds.join(",") });
+    renderComparison(data.players);
+    comparisonElements.status.textContent =
+      `${data.players.length} player${data.players.length === 1 ? "" : "s"} selected`;
+    comparisonElements.status.classList.remove("status-error");
+  } catch (error) {
+    console.error(error);
+    comparisonElements.status.textContent = error.message || "Comparison data could not load.";
+    comparisonElements.status.classList.add("status-error");
+  }
+}
+
 async function initialiseComparison() {
   try {
-    const data = await loadAllData();
-    const performanceByPlayer = new Map(
-      data.currentPerformance.map((item) => [item.player_id, item])
-    );
-    const requested = new URLSearchParams(window.location.search)
+    const requested = (new URLSearchParams(window.location.search)
       .get("players")
       ?.split(",")
-      .filter(Boolean)
-      .slice(0, 4);
+      .filter(Boolean) || []
+    ).slice(0, 4);
 
-    comparisonElements.selector.innerHTML = data.players
-      .slice()
-      .sort((a, b) => a.name.localeCompare(b.name))
+    const data = await apiGet(
+      "comparison.php",
+      requested.length ? { players: requested.join(",") } : {}
+    );
+
+    comparisonElements.selector.innerHTML = data.options
       .map(
         (player) =>
-          `<option value="${player.player_id}" ${
-            requested?.includes(player.player_id) ? "selected" : ""
-          }>${player.name}</option>`
+          `<option value="${escapeHtml(player.player_id)}" ${
+            requested.includes(player.player_id) ? "selected" : ""
+          }>${escapeHtml(player.name)}</option>`
       )
       .join("");
 
-    const renderSelected = () => {
+    renderComparison(data.players);
+    comparisonElements.status.textContent =
+      `${data.players.length} player${data.players.length === 1 ? "" : "s"} selected`;
+    comparisonElements.status.classList.remove("status-error");
+
+    comparisonElements.selector.addEventListener("change", () => {
       const options = [...comparisonElements.selector.options];
       const selectedOptions = options.filter((option) => option.selected);
 
@@ -99,19 +119,12 @@ async function initialiseComparison() {
       const selectedIds = options
         .filter((option) => option.selected)
         .map((option) => option.value);
-      const players = selectedIds
-        .map((id) => data.players.find((player) => player.player_id === id))
-        .filter(Boolean);
-      renderComparison(players, performanceByPlayer);
-      comparisonElements.status.textContent =
-        `${players.length} player${players.length === 1 ? "" : "s"} selected`;
-    };
 
-    comparisonElements.selector.addEventListener("change", renderSelected);
-    renderSelected();
+      fetchSelectedPlayers(selectedIds);
+    });
   } catch (error) {
     console.error(error);
-    comparisonElements.status.textContent = "Comparison data could not load.";
+    comparisonElements.status.textContent = error.message || "Comparison data could not load.";
     comparisonElements.status.classList.add("status-error");
   }
 }

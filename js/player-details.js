@@ -24,12 +24,12 @@ function renderProfile(player, performance, reports) {
   detailElements.content.innerHTML = `
     <header class="profile-header">
       <div>
-        <p class="eyebrow">${source}</p>
-        <h1>${player.name}</h1>
-        <p>${player.nationality} &middot; ${player.role} &middot; ${player.age} years</p>
+        <p class="eyebrow">${escapeHtml(source)}</p>
+        <h1>${escapeHtml(player.name)}</h1>
+        <p>${escapeHtml(player.nationality)} &middot; ${escapeHtml(player.role)} &middot; ${player.age} years</p>
       </div>
       <div class="profile-actions">
-        <span class="profile-status">${player.availability}</span>
+        <span class="profile-status">${escapeHtml(player.availability)}</span>
         <a class="button button-secondary" href="analytics.html?player=${encodeURIComponent(player.player_id)}">View in analytics</a>
       </div>
     </header>
@@ -38,13 +38,13 @@ function renderProfile(player, performance, reports) {
       <article class="profile-panel">
         <h2>Player information</h2>
         <dl class="profile-details">
-          <div><dt>Player ID</dt><dd>${player.player_id}</dd></div>
-          <div><dt>Role</dt><dd>${player.role}</dd></div>
-          <div><dt>Nationality</dt><dd>${player.nationality}</dd></div>
+          <div><dt>Player ID</dt><dd>${escapeHtml(player.player_id)}</dd></div>
+          <div><dt>Role</dt><dd>${escapeHtml(player.role)}</dd></div>
+          <div><dt>Nationality</dt><dd>${escapeHtml(player.nationality)}</dd></div>
           <div><dt>Age</dt><dd>${player.age}</dd></div>
           <div><dt>Base price</dt><dd>${formatCurrency(player.base_price)}</dd></div>
-          <div><dt>Availability</dt><dd>${player.availability}</dd></div>
-          <div><dt>Player category</dt><dd>${player.capped ? "Capped" : "Uncapped"}</dd></div>
+          <div><dt>Availability</dt><dd>${escapeHtml(player.availability)}</dd></div>
+          <div><dt>Player category</dt><dd>${player.capped === null ? "N/A" : player.capped ? "Capped" : "Uncapped"}</dd></div>
           <div><dt>Auction lot</dt><dd>${formatValue(player.auction_lot)}</dd></div>
         </dl>
       </article>
@@ -64,7 +64,7 @@ function renderProfile(player, performance, reports) {
                 <div><dt>Recent form</dt><dd>${formatValue(performance.recent_form_index)}</dd></div>
               </dl>
             `
-            : '<p class="profile-empty">No performance record is included for this player in the current prototype dataset.</p>'
+            : '<p class="profile-empty">No performance record is included for this player in the current dataset.</p>'
         }
       </article>
     </section>
@@ -76,7 +76,7 @@ function renderProfile(player, performance, reports) {
           ? `<div class="report-list">${reports
               .map(
                 (report) =>
-                  `<article><div><strong>${report.rating}/10</strong><span>${report.franchise_id}</span></div><p>${report.notes}</p></article>`
+                  `<article><div><strong>${report.rating}/10</strong><span>${escapeHtml(report.franchise_name || report.franchise_id)}</span></div><p>${escapeHtml(report.notes)}</p></article>`
               )
               .join("")}</div>`
           : '<p class="profile-empty">No scouting reports have been recorded for this player.</p>'
@@ -90,32 +90,26 @@ async function initialiseProfile() {
     return;
   }
 
+  const playerId = new URLSearchParams(window.location.search).get("id");
+  if (!playerId) {
+    detailElements.status.textContent = "Player not found.";
+    detailElements.status.classList.add("status-error");
+    detailElements.content.innerHTML =
+      '<div class="empty-state">No player ID was specified in the URL.</div>';
+    return;
+  }
+
   try {
-    const data = await loadAllData();
-    const playerId = new URLSearchParams(window.location.search).get("id");
-    const player = data.players.find((item) => item.player_id === playerId);
-
-    if (!player) {
-      detailElements.status.textContent = "Player not found.";
-      detailElements.status.classList.add("status-error");
-      detailElements.content.innerHTML =
-        '<div class="empty-state">The requested player is not present in the player dataset.</div>';
-      return;
-    }
-
-    const performance = data.currentPerformance.find(
-      (item) => item.player_id === player.player_id
-    );
-    const reports = data.scoutingReports.filter(
-      (item) => item.player_id === player.player_id
-    );
-
-    renderProfile(player, performance, reports);
-    detailElements.status.textContent = "Player profile loaded.";
+    const data = await apiGet("players.php", { id: playerId });
+    renderProfile(data.player, data.performance, data.reports);
+    detailElements.status.textContent = "Player profile loaded from MySQL.";
+    detailElements.status.classList.remove("status-error");
   } catch (error) {
     console.error(error);
-    detailElements.status.textContent = "The player profile could not load.";
+    detailElements.status.textContent = error.message || "The player profile could not load.";
     detailElements.status.classList.add("status-error");
+    detailElements.content.innerHTML =
+      '<div class="empty-state">The requested player is not present in the MySQL database.</div>';
   }
 }
 
