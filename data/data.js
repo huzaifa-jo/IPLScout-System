@@ -1,4 +1,4 @@
-window.IPLScoutDataRevision = 1797329145483;
+window.IPLScoutDataRevision = 1797435404723;
 window.IPLScoutData = {
   "franchises": [
     {
@@ -3845,6 +3845,19 @@ window.IPLScoutData = {
       "capped": true,
       "is_overseas": true,
       "auction_lot": 86,
+      "source": "iplt20-2027-auction"
+    },
+    {
+      "player_id": "PL295",
+      "name": "Nahid Rana",
+      "age": 24,
+      "role": "Bowler",
+      "base_price": 20000000,
+      "nationality": "Bangladesh",
+      "availability": "Available",
+      "capped": true,
+      "is_overseas": true,
+      "auction_lot": 137,
       "source": "iplt20-2027-auction"
     }
   ],
